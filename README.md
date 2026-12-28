@@ -8,6 +8,14 @@
 
 ## 1. 直接预览
 
+**线上地址：** [https://tashangkd.github.io/zhouyuanhang-/](https://tashangkd.github.io/zhouyuanhang-/)
+
+**扫码访问：**
+
+<img src="qr/zhouyuanhang-homepage-qr-card.jpg" width="360" alt="扫码访问周远航个人主页">
+
+纯二维码（PNG / SVG）与高清卡片都在 [`qr/`](qr/) 目录。
+
 在工作区根目录运行：
 
 ```powershell
@@ -37,6 +45,7 @@ site.webmanifest            PWA / 图标清单
 robots.txt                  允许搜索引擎抓取
 .nojekyll                   GitHub Pages 跳过 Jekyll
 tools/fetch-fonts.mjs       字体下载与中文标题字形子集化脚本
+qr/                          线上二维码资源（纯码 PNG/SVG、品牌卡片 JPG/PNG）
 个人简历/                   原始简历材料（仅本地保留，已被 .gitignore 排除）
 ```
 
@@ -78,14 +87,16 @@ tools/fetch-fonts.mjs       字体下载与中文标题字形子集化脚本
 
 ## 5. 部署到 GitHub Pages
 
-站点是纯静态文件，无需任何构建命令。
+当前站点已部署：
 
-1. 在本目录初始化 Git 仓库，并确认 `个人简历/` 没有被加入暂存区（`.gitignore` 已排除）。
-2. 在 GitHub 新建仓库 `<你的用户名>.github.io`（或任意仓库）。
-3. 推送 `index.html`、`404.html`、`assets/`、`robots.txt`、`site.webmanifest`、`.nojekyll` 等公开文件到 `main` 分支。
-4. 仓库 **Settings → Pages** 选择 **Deploy from a branch**，分支 `main`，目录 `/ (root)`。
-5. 等待发布后访问 `https://<你的用户名>.github.io/`。若绑定自定义域名，再添加 `CNAME` 文件并配置 DNS。
-6. 上线后，把 `index.html` 中 `og:image` 的 `content` 改为完整 URL，例如 `https://你的域名/assets/img/og-cover.jpg`，这样社交平台抓取更稳定。
+- **仓库**：<https://github.com/TashanGKD/zhouyuanhang->（public）
+- **Pages 来源**：`main` 分支根目录，`.nojekyll` 跳过 Jekyll
+- **线上地址**：<https://tashangkd.github.io/zhouyuanhang-/>
+- **二维码**：<https://tashangkd.github.io/zhouyuanhang-/qr/zhouyuanhang-homepage-qr.png>
+
+由于 `TashanGKD` 组织当前是 GitHub Free 计划，私有仓库不支持 Pages，因此本仓库为公开状态；仓库内只有站点文件，没有简历或私人资料。
+
+以后更新站点时，将变更推送到 `main` 即可触发 Pages 自动重新构建。若迁移到新仓库：将除 `个人简历/`、`.work/`、`.dsh-acl-recovery/` 外的公开文件推送到 `main`，在 **Settings → Pages** 选择 **Deploy from a branch**，分支 `main`，目录 `/ (root)`。上线后把 `index.html` 中 `og:image` 的 `content` 改为完整 URL。
 
 > 隐私提醒：`个人简历/`、`.work/`、`.dsh-acl-recovery/` 已被 `.gitignore` 排除。请保持这些目录不被提交，也不要使用 `git add -f` 强制加入。
 
