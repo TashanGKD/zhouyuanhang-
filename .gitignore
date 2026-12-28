@@ -1,0 +1,14 @@
+# Local / private sources — never publish these
+个人简历/
+.work/
+.dsh-acl-recovery/
+
+# Tooling
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment
+.env
+.env.*
